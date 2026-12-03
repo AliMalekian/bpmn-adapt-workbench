@@ -15,6 +15,7 @@ All evaluations were executed on the same hardware and LLM endpoint (`UM LLM1 - 
 | **🥈 2** | **[Two-Axis Hybrid Graph-RAG](best_runs/2_hybrid_kg_rag/)** | **94.41%** | **97.78%** | 91.48% | **94.52%** | **10** | 41 | [`best_runs/2_hybrid_kg_rag/tests.jsonl`](best_runs/2_hybrid_kg_rag/tests.jsonl) |
 | **🥉 3** | **[Baseline No-Tools (Zero-Shot)](best_runs/3_baseline_no_tools/)** | **94.41%** | 95.93% | **92.56%** | 94.22% | 19 | **36** | [`best_runs/3_baseline_no_tools/tests.jsonl`](best_runs/3_baseline_no_tools/tests.jsonl) |
 | **4** | **[Two-Axis Pure Knowledge Graph](best_runs/4_pure_kg/)** | **93.90%** | 96.30% | 91.72% | 93.96% | 17 | 40 | [`best_runs/4_pure_kg/tests.jsonl`](best_runs/4_pure_kg/tests.jsonl) |
+| **7** | **[Blind / Design-Time LLM (Context-Free Ablation)](ablations/1_blind_llm_984/)** | 53.15% | 53.42% | 49.19% | 51.22% | 211 | 250 | [`ablations/1_blind_llm_984/tests.jsonl`](ablations/1_blind_llm_984/tests.jsonl) |
 
 ---
 

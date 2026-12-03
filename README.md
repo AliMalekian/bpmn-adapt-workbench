@@ -25,6 +25,7 @@ All evaluations were executed on the same hardware and LLM endpoint (`UM LLM1 - 
 | **4** | **Two-Axis Pure Knowledge Graph** | [`benchmark_results/best_runs/4_pure_kg/`](benchmark_results/best_runs/4_pure_kg/) *(Source: `experiments/v5_2_two_axis_kg_pure/`)* | 93.90% | 96.30% | 91.72% | 93.96% | 443 | 472 | 17 | 40 |
 | **5** | **Old Hybrid Graph-RAG (Legacy)** | `experiments/master_full_82_graph_rag/` | 92.28% | 92.75% | 92.75% | 92.75% | 448 | 451 | 35 | 35 |
 | **6** | **Old Pure KG (Legacy)** | `experiments/master_full_82_kg_pure/` | 91.67% | 91.09% | 93.56% | 92.31% | 450 | 441 | 44 | 31 |
+| **7** | **Blind / Design-Time LLM (Context-Free Ablation)** | [`benchmark_results/ablations/1_blind_llm_984/`](benchmark_results/ablations/1_blind_llm_984/) *(Source: `experiments/ablation_blind_llm_984/`)* | 53.15% | 53.42% | 49.19% | 51.22% | 242 | 281 | 211 | 250 |
 
 ---
 
@@ -202,6 +203,7 @@ In the definitive full-scale campaign, **984 distinct runtime adaptation scenari
 | **4** | **Two-Axis Pure Knowledge Graph** | [`benchmark_results/best_runs/4_pure_kg/`](benchmark_results/best_runs/4_pure_kg/) *(Source: `experiments/v5_2_two_axis_kg_pure/`)* | 93.90% | 96.30% | 91.72% | 93.96% | 443 | 472 | 17 | 40 |
 | **5** | **Old Hybrid Graph-RAG (Legacy)** | `experiments/master_full_82_graph_rag/` | 92.28% | 92.75% | 92.75% | 92.75% | 448 | 451 | 35 | 35 |
 | **6** | **Old Pure KG (Legacy)** | `experiments/master_full_82_kg_pure/` | 91.67% | 91.09% | 93.56% | 92.31% | 450 | 441 | 44 | 31 |
+| **7** | **Blind / Design-Time LLM (Context-Free Ablation)** | [`benchmark_results/ablations/1_blind_llm_984/`](benchmark_results/ablations/1_blind_llm_984/) *(Source: `experiments/ablation_blind_llm_984/`)* | 53.15% | 53.42% | 49.19% | 51.22% | 242 | 281 | 211 | 250 |
 
 *Note: TP = Correctly Approved, TN = Correctly Blocked/Rejected, FP = Dangerous Illegal Approvals (Violations admitted), FN = Conservative Over-Rejections.*
 
@@ -272,6 +274,22 @@ Below is the rigorous per-process paired Student's $t$-test evaluation across al
 | **False Negatives (FN)** | 0.50 (Tot: 41) | 0.49 (Tot: 40) | +0.01 | $t = +0.376$ | $p = 0.70791$ | Equivalent ($p > 0.05$) |
 
 > **Scientific Finding**: Adding Vector Exemplars to the Knowledge Graph (Hybrid Graph-RAG) yields a **statistically significant boost in Precision ($p = 0.04106$)** and **True Negative identification ($p = 0.03816$)**, cutting dangerous illegal approvals from 17 down to 10. This proves the complementary synergy of dual-retrieval (Graph Ontology + Vector Exemplars).
+
+#### 4. Two-Axis Hybrid Graph-RAG vs. Blind / Design-Time LLM (Context-Free Ablation, $N=82$)
+*Isolating the combined impact of Runtime Context Awareness (`Resources + Rules + States`), Two-Axis Knowledge Graph, and Hybrid RAG over a generic Design-Time LLM that sees only the BPMN XML and modification request.*
+
+| Evaluated Metric | Hybrid Graph-RAG (Mean / proc) | Blind Design-Time LLM (Mean / proc) | Mean Delta ($\Delta$) | Paired $t$-Statistic | $p$-Value | Academic Significance |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Accuracy (%)** | **94.73%** | 53.15% | **+41.58%** | $t = +28.828$ | **$2.39 \times 10^{-44}$** | **Extremely Significant ($p \ll 0.0001$)** |
+| **Precision (%)** | **98.27%** | 55.07% | **+43.21%** | $t = +24.575$ | **$2.65 \times 10^{-39}$** | **Extremely Significant ($p \ll 0.0001$)** |
+| **Recall (%)** | **91.34%** | 49.19% | **+42.15%** | $t = +17.464$ | **$3.41 \times 10^{-29}$** | **Extremely Significant ($p \ll 0.0001$)** |
+| **F1-Score (%)** | **94.16%** | 50.30% | **+43.86%** | $t = +24.403$ | **$4.37 \times 10^{-39}$** | **Extremely Significant ($p \ll 0.0001$)** |
+| **True Positives (TP)** | **5.37 (Tot: 440)** | 2.95 (Tot: 242) | **+2.41** | $t = +15.863$ | **$1.44 \times 10^{-26}$** | **Extremely Significant ($p \ll 0.0001$)** |
+| **True Negatives (TN)** | **5.87 (Tot: 481)** | 3.43 (Tot: 281) | **+2.44** | $t = +17.289$ | **$6.52 \times 10^{-29}$** | **Extremely Significant ($p \ll 0.0001$)** |
+| **False Positives (FP)** | **0.12 (Tot: 10)** | 2.57 (Tot: 211) | **-2.45 (-95.3%)** | $t = -17.368$ | **$4.87 \times 10^{-29}$** | **95.3% FP Elimination ($p \ll 0.0001$)** |
+| **False Negatives (FN)** | **0.50 (Tot: 41)** | 3.05 (Tot: 250) | **-2.55** | $t = -17.792$ | **$1.03 \times 10^{-29}$** | **Extremely Significant ($p \ll 0.0001$)** |
+
+> **Scientific Finding**: Without runtime context (`Resources`, `Rules`, `States`) and graph/RAG grounding, a state-of-the-art LLM (`Gemma 4`) collapses to near-random performance (**53.15% Accuracy**, **211 illegal approvals / 42.9% FP rate**). Injecting runtime context + Two-Axis Graph-RAG boosts accuracy by **+41.58%** ($p = 2.39 \times 10^{-44}$) and eliminates **95.3%** of dangerous illegal approvals.
 
 #### Core Scientific Takeaways:
 - **Resolution of the Knowledge Graph Paradox**: The two-axis ontology recalibration resolved the previous performance gap, yielding a highly statistically significant $+2.13\%$ accuracy jump ($p = 0.00055$) and a $71.4\%$ drop in false approvals (from 35 down to 10).
