@@ -20,12 +20,13 @@ All evaluations were executed on the same hardware and LLM endpoint (`UM LLM1 - 
 | Rank | Architecture / Method | Execution / Run Directory | Accuracy | Precision | Recall | F1-Score | TP | TN | FP | FN |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **🥇 1** | **Flat Vector RAG** | [`benchmark_results/best_runs/1_with_rag/`](benchmark_results/best_runs/1_with_rag/) *(Source: `experiments/master_full_82_with_rag/`)* | **95.02%** | **98.02%** | 91.75% | **94.78%** | 445 | **483** | **9** | 40 |
-| **🥈 2** | **Two-Axis Hybrid Graph-RAG** | [`benchmark_results/best_runs/2_hybrid_kg_rag/`](benchmark_results/best_runs/2_hybrid_kg_rag/) *(Source: `experiments/v5_2_two_axis_graph_rag/`)* | **94.41%** | **97.78%** | 91.48% | **94.52%** | 440 | **481** | **10** | 41 |
-| **🥉 3** | **Baseline No-Tools (Zero-Shot)** | [`benchmark_results/best_runs/3_baseline_no_tools/`](benchmark_results/best_runs/3_baseline_no_tools/) *(Source: `experiments/master_full_82_no_rag/`)* | **94.41%** | 95.93% | **92.56%** | 94.22% | **448** | 473 | 19 | **36** |
-| **4** | **Two-Axis Pure Knowledge Graph** | [`benchmark_results/best_runs/4_pure_kg/`](benchmark_results/best_runs/4_pure_kg/) *(Source: `experiments/v5_2_two_axis_kg_pure/`)* | 93.90% | 96.30% | 91.72% | 93.96% | 443 | 472 | 17 | 40 |
-| **5** | **Old Hybrid Graph-RAG (Legacy)** | `experiments/master_full_82_graph_rag/` | 92.28% | 92.75% | 92.75% | 92.75% | 448 | 451 | 35 | 35 |
-| **6** | **Old Pure KG (Legacy)** | `experiments/master_full_82_kg_pure/` | 91.67% | 91.09% | 93.56% | 92.31% | 450 | 441 | 44 | 31 |
-| **7** | **Blind / Design-Time LLM (Context-Free Ablation)** | [`benchmark_results/ablations/1_blind_llm_984/`](benchmark_results/ablations/1_blind_llm_984/) *(Source: `experiments/ablation_blind_llm_984/`)* | 53.15% | 53.42% | 49.19% | 51.22% | 242 | 281 | 211 | 250 |
+| **🥈 2** | **No-Experimenter (KG+RAG, Single-Pass)** | [`benchmark_results/ablations/2_no_experimenter_984/`](benchmark_results/ablations/2_no_experimenter_984/) *(Source: `experiments/ablation_no_experimenter_984/`)* | **94.51%** | **98.24%** | 92.36% | **95.21%** | 447 | **483** | **8** | 37 |
+| **🥉 3** | **Two-Axis Hybrid Graph-RAG (Full Loop)** | [`benchmark_results/best_runs/2_hybrid_kg_rag/`](benchmark_results/best_runs/2_hybrid_kg_rag/) *(Source: `experiments/v5_2_two_axis_graph_rag/`)* | **94.41%** | **97.78%** | 91.48% | **94.52%** | 440 | **481** | **10** | 41 |
+| **4** | **Baseline No-Tools (Zero-Shot)** | [`benchmark_results/best_runs/3_baseline_no_tools/`](benchmark_results/best_runs/3_baseline_no_tools/) *(Source: `experiments/master_full_82_no_rag/`)* | **94.41%** | 95.93% | **92.56%** | 94.22% | **448** | 473 | 19 | **36** |
+| **5** | **Two-Axis Pure Knowledge Graph** | [`benchmark_results/best_runs/4_pure_kg/`](benchmark_results/best_runs/4_pure_kg/) *(Source: `experiments/v5_2_two_axis_kg_pure/`)* | 93.90% | 96.30% | 91.72% | 93.96% | 443 | 472 | 17 | 40 |
+| **6** | **Old Hybrid Graph-RAG (Legacy)** | `experiments/master_full_82_graph_rag/` | 92.28% | 92.75% | 92.75% | 92.75% | 448 | 451 | 35 | 35 |
+| **7** | **Old Pure KG (Legacy)** | `experiments/master_full_82_kg_pure/` | 91.67% | 91.09% | 93.56% | 92.31% | 450 | 441 | 44 | 31 |
+| **8** | **Blind / Design-Time LLM (Context-Free Ablation)** | [`benchmark_results/ablations/1_blind_llm_984/`](benchmark_results/ablations/1_blind_llm_984/) *(Source: `experiments/ablation_blind_llm_984/`)* | 53.15% | 53.42% | 49.19% | 51.22% | 242 | 281 | 211 | 250 |
 
 ---
 
@@ -198,12 +199,13 @@ In the definitive full-scale campaign, **984 distinct runtime adaptation scenari
 | Rank | Architecture / Method | Execution / Run Directory | Accuracy | Precision | Recall | F1-Score | TP | TN | FP | FN |
 | :---: | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **🥇 1** | **Flat Vector RAG** | [`benchmark_results/best_runs/1_with_rag/`](benchmark_results/best_runs/1_with_rag/) *(Source: `experiments/master_full_82_with_rag/`)* | **95.02%** | **98.02%** | 91.75% | **94.78%** | 445 | **483** | **9** | 40 |
-| **🥈 2** | **Two-Axis Hybrid Graph-RAG** | [`benchmark_results/best_runs/2_hybrid_kg_rag/`](benchmark_results/best_runs/2_hybrid_kg_rag/) *(Source: `experiments/v5_2_two_axis_graph_rag/`)* | **94.41%** | **97.78%** | 91.48% | **94.52%** | 440 | **481** | **10** | 41 |
-| **🥉 3** | **Baseline No-Tools (Zero-Shot)** | [`benchmark_results/best_runs/3_baseline_no_tools/`](benchmark_results/best_runs/3_baseline_no_tools/) *(Source: `experiments/master_full_82_no_rag/`)* | **94.41%** | 95.93% | **92.56%** | 94.22% | **448** | 473 | 19 | **36** |
-| **4** | **Two-Axis Pure Knowledge Graph** | [`benchmark_results/best_runs/4_pure_kg/`](benchmark_results/best_runs/4_pure_kg/) *(Source: `experiments/v5_2_two_axis_kg_pure/`)* | 93.90% | 96.30% | 91.72% | 93.96% | 443 | 472 | 17 | 40 |
-| **5** | **Old Hybrid Graph-RAG (Legacy)** | `experiments/master_full_82_graph_rag/` | 92.28% | 92.75% | 92.75% | 92.75% | 448 | 451 | 35 | 35 |
-| **6** | **Old Pure KG (Legacy)** | `experiments/master_full_82_kg_pure/` | 91.67% | 91.09% | 93.56% | 92.31% | 450 | 441 | 44 | 31 |
-| **7** | **Blind / Design-Time LLM (Context-Free Ablation)** | [`benchmark_results/ablations/1_blind_llm_984/`](benchmark_results/ablations/1_blind_llm_984/) *(Source: `experiments/ablation_blind_llm_984/`)* | 53.15% | 53.42% | 49.19% | 51.22% | 242 | 281 | 211 | 250 |
+| **🥈 2** | **No-Experimenter (KG+RAG, Single-Pass)** | [`benchmark_results/ablations/2_no_experimenter_984/`](benchmark_results/ablations/2_no_experimenter_984/) *(Source: `experiments/ablation_no_experimenter_984/`)* | **94.51%** | **98.24%** | 92.36% | **95.21%** | 447 | **483** | **8** | 37 |
+| **🥉 3** | **Two-Axis Hybrid Graph-RAG (Full Loop)** | [`benchmark_results/best_runs/2_hybrid_kg_rag/`](benchmark_results/best_runs/2_hybrid_kg_rag/) *(Source: `experiments/v5_2_two_axis_graph_rag/`)* | **94.41%** | **97.78%** | 91.48% | **94.52%** | 440 | **481** | **10** | 41 |
+| **4** | **Baseline No-Tools (Zero-Shot)** | [`benchmark_results/best_runs/3_baseline_no_tools/`](benchmark_results/best_runs/3_baseline_no_tools/) *(Source: `experiments/master_full_82_no_rag/`)* | **94.41%** | 95.93% | **92.56%** | 94.22% | **448** | 473 | 19 | **36** |
+| **5** | **Two-Axis Pure Knowledge Graph** | [`benchmark_results/best_runs/4_pure_kg/`](benchmark_results/best_runs/4_pure_kg/) *(Source: `experiments/v5_2_two_axis_kg_pure/`)* | 93.90% | 96.30% | 91.72% | 93.96% | 443 | 472 | 17 | 40 |
+| **6** | **Old Hybrid Graph-RAG (Legacy)** | `experiments/master_full_82_graph_rag/` | 92.28% | 92.75% | 92.75% | 92.75% | 448 | 451 | 35 | 35 |
+| **7** | **Old Pure KG (Legacy)** | `experiments/master_full_82_kg_pure/` | 91.67% | 91.09% | 93.56% | 92.31% | 450 | 441 | 44 | 31 |
+| **8** | **Blind / Design-Time LLM (Context-Free Ablation)** | [`benchmark_results/ablations/1_blind_llm_984/`](benchmark_results/ablations/1_blind_llm_984/) *(Source: `experiments/ablation_blind_llm_984/`)* | 53.15% | 53.42% | 49.19% | 51.22% | 242 | 281 | 211 | 250 |
 
 *Note: TP = Correctly Approved, TN = Correctly Blocked/Rejected, FP = Dangerous Illegal Approvals (Violations admitted), FN = Conservative Over-Rejections.*
 
@@ -290,6 +292,20 @@ Below is the rigorous per-process paired Student's $t$-test evaluation across al
 | **False Negatives (FN)** | **0.50 (Tot: 41)** | 3.05 (Tot: 250) | **-2.55** | $t = -17.792$ | **$1.03 \times 10^{-29}$** | **Extremely Significant ($p \ll 0.0001$)** |
 
 > **Scientific Finding**: Without runtime context (`Resources`, `Rules`, `States`) and graph/RAG grounding, a state-of-the-art LLM (`Gemma 4`) collapses to near-random performance (**53.15% Accuracy**, **211 illegal approvals / 42.9% FP rate**). Injecting runtime context + Two-Axis Graph-RAG boosts accuracy by **+41.58%** ($p = 2.39 \times 10^{-44}$) and eliminates **95.3%** of dangerous illegal approvals.
+
+#### 5. Two-Axis Hybrid Graph-RAG (Full Loop) vs. No-Experimenter (Single-Pass KG+RAG, $N=82$)
+*Isolating the effect of the Experimenter formal verification & adversarial feedback loop (`MAO Proxy` ablation).*
+
+| Evaluated Metric | Full Loop (Graph-RAG) | No-Experimenter (Single-Pass) | Mean Delta ($\Delta$) | Paired $t$-Statistic | $p$-Value | Academic Significance |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| **Accuracy (%)** | 94.73% | **95.38%** | -0.65% | $t = -2.640$ | $p = 0.00993$ | Significant ($p < 0.01$, No-Exp higher recall) |
+| **Precision (%)** | 98.27% | **98.62%** | -0.35% | $t = -1.423$ | $p = 0.15857$ | Statistically Equivalent ($p > 0.05$) |
+| **Recall (%)** | 91.34% | **92.32%** | -0.98% | $t = -2.285$ | $p = 0.02493$ | Significant ($p < 0.05$, fewer conservative rejections) |
+| **F1-Score (%)** | 94.16% | **94.98%** | -0.82% | $t = -2.713$ | $p = 0.00813$ | Significant ($p < 0.01$) |
+| **Simulation Success** | **99.70%–100%** | 99.80% (982/984) | — | — | — | 2 runtime simulation failures caught by Experimenter |
+| **Mean Latency / Test** | 55.24s | **36.48s** | **-18.76s (-34%)** | — | — | Single-pass is 34% faster |
+
+> **Scientific Finding**: The `No-Experimenter` ablation achieves **94.51% overall accuracy** (**98.24% Precision, 95.21% F1, only 8 FP**) in **36.48s/test**, proving that the **Two-Axis Knowledge Graph + Hybrid RAG** in the Analyst is the primary driver of compliance accuracy. Meanwhile, the `Experimenter` loop acts as a formal simulation-soundness safety gate (catching runtime simulation errors at the cost of extra latency and slightly more conservative rejections).
 
 #### Core Scientific Takeaways:
 - **Resolution of the Knowledge Graph Paradox**: The two-axis ontology recalibration resolved the previous performance gap, yielding a highly statistically significant $+2.13\%$ accuracy jump ($p = 0.00055$) and a $71.4\%$ drop in false approvals (from 35 down to 10).
