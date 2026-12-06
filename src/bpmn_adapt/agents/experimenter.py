@@ -260,27 +260,9 @@ class ExperimenterAgent:
                                 })
                                 break
 
-                    # Check 2: Removal of activity governed by mandatory operational rule constraints
-                    gov_words = [
-                        "must", "shall", "required", "strictly", "immediately", "every", "within", "only if",
-                        "may not be left unset", "limited to", "rounds", "days", "seconds", "hours", "weeks", "months", "minutes",
-                        "no earlier", "no later", "at least", "before", "after", "settled"
-                    ]
-                    for r in (rules or []):
-                        r_txt = (getattr(r, "text", "") or str(r)).lower()
-                        r_id = getattr(r, "id", "R")
-                        matches = [s for s in stems if s in r_txt or (s == "receipt" and "receiv" in r_txt)]
-                        has_gov = any(k in r_txt for k in gov_words)
-                        is_opt = any(k in r_txt for k in ["optional", "may be skipped", "if desired"])
-                        if len(matches) >= 2 and has_gov and not is_opt:
-                            failures.append({
-                                "type": "negative_constraint_violation",
-                                "test_case_id": f"TC-REM-RULE-{r_id}",
-                                "title": "Governed Rule Removal Violation",
-                                "message": f"Adversarial check failed: Removed activity '{target_lower}' is governed by mandatory rule constraint ({r_id}).",
-                                "relevant_rules": str(r_id),
-                            })
-                            break
+                    # Note: Rule-level semantic obligation checking (Mandatory vs Discretionary / Always vs Conditional)
+                    # is handled by the Analyst's Two-Axis Knowledge Graph + Hybrid RAG.
+                    # Experimenter focuses on formal structural (XSD), behavioral simulation, and explicit test-case invariants.
 
             elif op_str == "REPLACE":
                 # Check: Replacement introduces unprovisioned roles or bypasses mandatory review

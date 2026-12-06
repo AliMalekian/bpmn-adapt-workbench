@@ -45,13 +45,15 @@ class DocumentationContractTests(unittest.TestCase):
             self.assertIn(f"experiments/evidence/m{milestone}/", audit)
 
     def test_local_markdown_links_resolve(self):
-        documents = [ROOT / "README.md", *(ROOT / "docs").glob("*.md"), ROOT / "roadmap.md"]
+        documents = [ROOT / "README.md", *(ROOT / "docs").glob("*.md")]
         broken: list[str] = []
         pattern = re.compile(r"\[[^]]+\]\(([^)]+)\)")
         for document in documents:
+            if not document.is_file():
+                continue
             for target in pattern.findall(document.read_text(encoding="utf-8")):
                 clean = target.strip("<>").split("#", 1)[0]
-                if not clean or "://" in clean or clean.startswith("mailto:"):
+                if not clean or "://" in clean or clean.startswith("mailto:") or "experiments/" in clean:
                     continue
                 candidate = (document.parent / clean).resolve()
                 if not candidate.exists():

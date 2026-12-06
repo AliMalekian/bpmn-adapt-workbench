@@ -37,7 +37,9 @@ class OrchestratorTests(unittest.TestCase):
         self.db.execute("INSERT INTO rules(process_id,rule_id,text) VALUES(?,?,?)",("p1","R9","Task B must remain")); self.db.connection.commit()
         result=self.agent.run(self.request(),active_tokens={"b"})
         self.assertEqual("rejected",result.status)
-        self.assertEqual([],self.db.list_rag_cases("p1",active_only=True))
+        cases = self.db.list_rag_cases("p1", active_only=True)
+        self.assertEqual(1, len(cases))
+        self.assertEqual("REJECT", cases[0]["decision"])
 
     def test_unknown_target_fails_with_provenance_not_uncaught_exception(self):
         result=self.agent.run(self.request(target="Nonexistent activity"),active_tokens=set())

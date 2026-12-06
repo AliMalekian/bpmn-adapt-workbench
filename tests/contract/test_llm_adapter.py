@@ -15,7 +15,7 @@ class Response:
 
 class OpenAICompatibleContractTests(unittest.TestCase):
     def test_request_is_json_object_mode_and_rate_limit_is_enforced(self):
-        requests=[]; sleeps=[]; times=iter((10.0,10.5))
+        requests=[]; sleeps=[]; times=iter((10.0,10.0,10.0,10.5,10.5,10.5))
         def opener(request,timeout):
             requests.append((request,timeout))
             return Response({"choices":[{"message":{"content":json.dumps({"ok":True})}}]})

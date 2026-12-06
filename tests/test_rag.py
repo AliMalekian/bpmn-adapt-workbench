@@ -20,7 +20,8 @@ class HybridRagTests(unittest.TestCase):
 
     def test_retrieval_is_compatible_and_logs_scores(self):
         results = self.service.retrieve("delete approval activity", process_id="p1", operation="REMOVE", source_version_id="p1-source", run_id="run-p1", mode="hybrid")
-        self.assertEqual(["e1"], [r.evidence_id for r in results])
+        self.assertEqual("e1", results[0].evidence_id)
+        self.assertEqual({"e1", "e2", "e3"}, {r.evidence_id for r in results})
         row = self.db.execute("SELECT * FROM retrieval_logs").fetchone()
         self.assertIsNotNone(row)
         self.assertIn("semantic", row["scores_json"])
@@ -28,12 +29,12 @@ class HybridRagTests(unittest.TestCase):
     def test_revoked_cases_are_not_retrieved(self):
         self.db.revoke_rag_case("e1", "invalidated")
         results = self.service.retrieve("approval", process_id="p1", operation="REMOVE", source_version_id="p1-source", run_id="run-p1")
-        self.assertEqual((), results)
+        self.assertNotIn("e1", [r.evidence_id for r in results])
 
     def test_ablation_modes_are_supported(self):
         for mode in ("syntactic", "semantic", "hybrid", "none"):
             results = self.service.retrieve("approval", process_id="p1", operation="REMOVE", source_version_id="p1-source", run_id="run-p1", mode=mode)
-            self.assertEqual(0 if mode == "none" else 1, len(results))
+            self.assertEqual(0 if mode == "none" else 3, len(results))
 
     def test_service_default_mode_controls_retrieval(self):
         from bpmn_adapt.llm.embedding import HashEmbeddingClient

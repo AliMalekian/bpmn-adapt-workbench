@@ -123,11 +123,16 @@ bpmn-adapt --config config/offline.toml migrate instance-1 target-definition --m
 
 In Camunda mode, deployment and migration use idempotency keys, bounded retry, state reconciliation, validation, and post-state verification. A dry-run receipt proves application behavior, not Camunda interoperability.
 
-### Evaluation and batch execution
+### Evaluation, benchmarking, and batch execution
 
 - `evaluate FOLDER`: all configured ablations and artefacts.
 - `baseline FOLDER [--variant NAME]`: one variant or all baseline results.
 - `batch FOLDER... [--request TEXT]`: reports or adaptations across named folders.
+- `interactive`: launch interactive adaptation prompt session.
+- `providers`: list, configure, and test LLM providers.
+- `run-manual`: run a single manual adaptation request.
+- `run-benchmark`: execute full multi-process benchmark campaigns.
+- `compare-results`: compare benchmark runs and compute statistical significance.
 
 ```powershell
 bpmn-adapt --config config/offline.toml evaluate "Pmo-3D printer"

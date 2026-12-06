@@ -7,11 +7,10 @@ This file is generated from the executable parser and `.env.example`. Regenerate
 ```text
 usage: bpmn-adapt [-h] [--config CONFIG] [--json] [--seed SEED]
                   [--run-id RUN_ID] [--offline | --live]
-                  {gui,ingest,index-rag,validate,simulate,evaluate,report,baseline,deploy,analyse,plan,adapt,revoke-rag,migrate,approve,reject,inspect,batch,export,replay}
-                  ...
+                  {gui,interactive,providers,run-manual,run-benchmark,compare-results,ingest,index-rag,validate,simulate,evaluate,report,baseline,deploy,analyse,plan,adapt,revoke-rag,migrate,approve,reject,inspect,batch,export,replay} ...
 
 positional arguments:
-  {gui,ingest,index-rag,validate,simulate,evaluate,report,baseline,deploy,analyse,plan,adapt,revoke-rag,migrate,approve,reject,inspect,batch,export,replay}
+  {gui,interactive,providers,run-manual,run-benchmark,compare-results,ingest,index-rag,validate,simulate,evaluate,report,baseline,deploy,analyse,plan,adapt,revoke-rag,migrate,approve,reject,inspect,batch,export,replay}
 
 options:
   -h, --help            show this help message and exit
@@ -97,6 +96,16 @@ positional arguments:
 options:
   -h, --help         show this help message and exit
   --request REQUEST
+```
+
+## `compare-results`
+
+```text
+usage: bpmn-adapt compare-results [-h] --runs-dir RUNS_DIR
+
+options:
+  -h, --help           show this help message and exit
+  --runs-dir RUNS_DIR
 ```
 
 ## `deploy`
@@ -185,6 +194,15 @@ options:
   --instance INSTANCE
 ```
 
+## `interactive`
+
+```text
+usage: bpmn-adapt interactive [-h]
+
+options:
+  -h, --help  show this help message and exit
+```
+
 ## `migrate`
 
 ```text
@@ -213,6 +231,19 @@ options:
   -h, --help       show this help message and exit
   --target TARGET
   --state STATE
+```
+
+## `providers`
+
+```text
+usage: bpmn-adapt providers [-h]
+                            {list,add,delete,test,test-all,enable,disable,set-key} ...
+
+positional arguments:
+  {list,add,delete,test,test-all,enable,disable,set-key}
+
+options:
+  -h, --help            show this help message and exit
 ```
 
 ## `reject`
@@ -264,6 +295,51 @@ positional arguments:
 
 options:
   -h, --help   show this help message and exit
+```
+
+## `run-benchmark`
+
+```text
+usage: bpmn-adapt run-benchmark [-h] --dataset-root DATASET_ROOT
+                                --mode {single,multi,fallback}
+                                [--provider PROVIDER] [--providers PROVIDERS]
+                                [--datasets DATASETS]
+                                [--request-types REQUEST_TYPES]
+                                [--repetitions REPETITIONS] [--output OUTPUT]
+                                [--screenshot-strategy {A,B,C,D}]
+                                [--allow-synthetic-screenshots] [--resume]
+
+options:
+  -h, --help            show this help message and exit
+  --dataset-root DATASET_ROOT
+  --mode {single,multi,fallback}
+  --provider PROVIDER
+  --providers PROVIDERS
+  --datasets DATASETS
+  --request-types REQUEST_TYPES
+  --repetitions REPETITIONS
+  --output OUTPUT
+  --screenshot-strategy {A,B,C,D}
+  --allow-synthetic-screenshots
+  --resume              Resume from previous checkpoint
+```
+
+## `run-manual`
+
+```text
+usage: bpmn-adapt run-manual [-h] --provider PROVIDER --dataset DATASET
+                             --operation {ADD,MODIFY,REMOVE,RE_ADD}
+                             --target TARGET --request-text REQUEST_TEXT
+                             [--state-id STATE_ID]
+
+options:
+  -h, --help            show this help message and exit
+  --provider PROVIDER
+  --dataset DATASET
+  --operation {ADD,MODIFY,REMOVE,RE_ADD}
+  --target TARGET
+  --request-text REQUEST_TEXT
+  --state-id STATE_ID
 ```
 
 ## `simulate`

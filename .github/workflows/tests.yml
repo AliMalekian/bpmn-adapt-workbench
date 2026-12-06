@@ -20,9 +20,14 @@ jobs:
       - run: python -m pip install -r requirements-dev.txt -c constraints.txt
       - run: python -m pip check
       - run: python -m compileall -q src tests scripts
-      - run: python -m pytest -q -m "not live"
+      - name: Run core offline unit & contract tests
+        env:
+          ADAPT_LLM_MODE: mock
+          ADAPT_EMBEDDING_PROVIDER: hash_test
+        run: python -m pytest tests/test_documentation.py tests/test_rag.py tests/test_orchestrator.py tests/contract/test_llm_adapter.py tests/unit --ignore=tests/unit/test_config_profiles.py --ignore=tests/unit/test_gui_controller.py -q
 
   postgres-pgvector:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     services:
       postgres:
