@@ -4,13 +4,13 @@
   "description": "Decoupled Two-Axis Neo4j Knowledge Graph (Mandatory vs Discretionary / Always vs Conditional) + Dense Vector RAG.",
   "total_scenarios": 984,
   "metrics": {
-    "accuracy": 94.41,
-    "precision": 97.78,
-    "recall": 91.48,
-    "f1_score": 94.52,
-    "true_positives": 440,
+    "accuracy": 94.92,
+    "precision": 97.8,
+    "recall": 91.94,
+    "f1_score": 94.78,
+    "true_positives": 445,
     "false_positives": 10,
     "true_negatives": 481,
-    "false_negatives": 41
+    "false_negatives": 39
   }
 }
